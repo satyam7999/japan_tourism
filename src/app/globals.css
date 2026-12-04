@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0E1013;
+  --color-slate-surface: #16191E;
+  --color-washi: #F2EFE9;
+  --color-ash: #9A9E9F;
+  --color-hinoki: #C8A97E;
+  --color-vermilion: #B83B2A;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+:root {
+  --bg-obsidian: #0E1013;
+  --bg-surface: #16191E;
+  --text-washi: #F2EFE9;
+  --text-ash: #9A9E9F;
+  --accent-hinoki: #C8A97E;
+  --accent-vermilion: #B83B2A;
+  --grid-hairline: rgba(255, 255, 255, 0.08);
+  --contour-line: rgba(255, 255, 255, 0.06);
+}
+
+@layer base {
+  html {
+    background-color: #0E1013;
+    color: #F2EFE9;
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #0E1013;
+    color: #F2EFE9;
+    overflow-x: hidden;
+    selection-background-color: rgba(200, 169, 126, 0.28);
+  }
+
+  ::selection {
+    background-color: rgba(200, 169, 126, 0.3);
+    color: #F2EFE9;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0E1013;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 169, 126, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 169, 126, 0.5);
+}
+
+/* Mist & atmospheric animations */
+@keyframes mistDriftSlow {
+  0% {
+    transform: translate3d(-4%, 0, 0) scale(1);
+    opacity: 0.48;
+  }
+  50% {
+    transform: translate3d(4%, -2%, 0) scale(1.06);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0) scale(1);
+    opacity: 0.48;
+  }
+}
+
+@keyframes mistDriftReverse {
+  0% {
+    transform: translate3d(3%, 1%, 0) scale(1.04);
+    opacity: 0.36;
+  }
+  50% {
+    transform: translate3d(-5%, -2%, 0) scale(1);
+    opacity: 0.62;
+  }
+  100% {
+    transform: translate3d(3%, 1%, 0) scale(1.04);
+    opacity: 0.36;
+  }
+}
+
+@keyframes soundBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-mist-slow {
+  animation: mistDriftSlow 16s ease-in-out infinite;
+}
+
+.animate-mist-reverse {
+  animation: mistDriftReverse 21s ease-in-out infinite;
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Hide default cursor on desktop when custom cursor is active */
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
