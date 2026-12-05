@@ -6,7 +6,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CRAFT_PILLARS } from "@/data/japanData";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 
-gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export function CraftBentoSection() {
   const sectionRef = useRef<HTMLElement | null>(null);

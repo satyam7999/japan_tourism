@@ -9,7 +9,9 @@ import { CURATED_REGIONS, type CuratedRegion } from "@/data/japanData";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
-gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export function RegionsSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
